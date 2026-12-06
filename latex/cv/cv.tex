@@ -1,0 +1,301 @@
+%%%%%%%%%%%%%%%%%
+% This is an sample CV template created using altacv.cls
+% (v1.7, 9 August 2023) written by LianTze Lim (liantze@gmail.com). Compiles with pdfLaTeX, XeLaTeX and LuaLaTeX.
+%
+%% It may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 2003/12/01 or later.
+%%%%%%%%%%%%%%%%
+
+%% Use the "normalphoto" option if you want a normal photo instead of cropped to a circle
+% \documentclass[10pt,a4paper,normalphoto]{altacv}
+
+\documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
+%% AltaCV uses the fontawesome5 and packages.
+%% See http://texdoc.net/pkg/fontawesome5 for full list of symbols.
+
+% Change the page layout if you need to
+\geometry{left=1.25cm,right=1.25cm,top=1.5cm,bottom=1.5cm,columnsep=1.2cm}
+
+% The paracol package lets you typeset columns of text in parallel
+\usepackage{paracol}
+
+% Change the font if you want to, depending on whether
+% you're using pdflatex or xelatex/lualatex
+% WHEN COMPILING WITH XELATEX PLEASE USE
+% xelatex -shell-escape -output-driver="xdvipdfmx -z 0" sample.tex
+\ifxetexorluatex
+  % If using xelatex or lualatex:
+  \setmainfont{RobotoSlab}[
+    Path = fonts/ , Extension = .ttf ,
+    UprightFont = *-Regular , BoldFont = *-Bold ]
+  % \setsansfont{Lato}
+  \setsansfont{RobotoSlab}[ % fallback: Lato es variable y xdvipdfmx falla
+    Path = fonts/ , Extension = .ttf ,
+    UprightFont = *-Regular , BoldFont = *-Bold ]
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  % If using pdflatex:
+  \usepackage[rm]{roboto}
+  \usepackage[defaultsans]{lato}
+  % \usepackage{sourcesanspro}
+  \renewcommand{\familydefault}{\sfdefault}
+\fi
+
+% Change the colours if you want to
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{666666}
+\definecolor{DarkPastelRed}{HTML}{450808}
+\definecolor{PastelRed}{HTML}{8F0D0D}
+\definecolor{GoldenEarth}{HTML}{E7D192}
+\colorlet{name}{black}
+\colorlet{tagline}{PastelRed}
+\colorlet{heading}{DarkPastelRed}
+\colorlet{headingrule}{GoldenEarth}
+\colorlet{subheading}{PastelRed}
+\colorlet{accent}{PastelRed}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+% Change some fonts, if necessary
+\renewcommand{\namefont}{\Huge\rmfamily\bfseries}
+\renewcommand{\personalinfofont}{\footnotesize}
+\renewcommand{\cvsectionfont}{\LARGE\rmfamily\bfseries}
+\renewcommand{\cvsubsectionfont}{\large\bfseries}
+
+
+% Change the bullets for itemize and rating marker
+% for \cvskill if you want to
+\renewcommand{\cvItemMarker}{{\small\textbullet}}
+\renewcommand{\cvRatingMarker}{\faCircle}
+% ...and the markers for the date/location for \cvevent
+% \renewcommand{\cvDateMarker}{\faCalendar*[regular]}
+% \renewcommand{\cvLocationMarker}{\faMapMarker*}
+
+
+% If your CV/résumé is in a language other than English,
+% then you probably want to change these so that when you
+% copy-paste from the PDF or run pdftotext, the location
+% and date marker icons for \cvevent will paste as correct
+% translations. For example Spanish:
+% \renewcommand{\locationname}{Ubicación}
+% \renewcommand{\datename}{Fecha}
+
+
+%% Use (and optionally edit if necessary) this .tex if you
+%% want to use an author-year reference style like APA(6)
+%% for your publication list
+% \input{pubs-authoryear.tex}
+
+%% Use (and optionally edit if necessary) this .tex if you
+%% want an originally numerical reference style like IEEE
+%% for your publication list
+\input{pubs-num.tex}
+
+%% sample.bib contains your publications
+\addbibresource{cv.bib}
+
+\begin{document}
+\name{Abian Hernandez-Guedes}
+% \tagline{Machine Learning | Signal Processing | Software Engineering}
+\tagline{Machine Learning | Software Engineering | Data Analysis}
+%% You can add multiple photos on the left or right
+\photoR{2.8cm}{imgs/abian.jpg}
+% \photoL{2.5cm}{Yacht_High,Suitcase_High}
+
+\personalinfo{%
+  % Not all of these are required!
+  \email{abianhernandez@outlook.es}
+  % \phone{000-00-0000}
+  % \mailaddress{Åddrésş, Street, 00000 Cóuntry}
+  \location{Canary Islands, Spain}
+  \orcid{0000-0002-2508-2845}
+  \github{SolidusAbi}
+  \linkedin{ahguedes}
+  \homepage{solidusabi.github.io}
+  
+  %% You can add your own arbitrary detail with
+  %% \printinfo{symbol}{detail}[optional hyperlink prefix]
+  % \printinfo{\faPaw}{Hey ho!}[https://example.com/]
+
+  %% Or you can declare your own field with
+  %% \NewInfoFiled{fieldname}{symbol}[optional hyperlink prefix] and use it:
+  % \NewInfoField{gitlab}{\faGitlab}[https://gitlab.com/]
+  % \gitlab{your_id}
+  %%
+  %% For services and platforms like Mastodon where there isn't a
+  %% straightforward relation between the user ID/nickname and the hyperlink,
+  %% you can use \printinfo directly e.g.
+  % \printinfo{\faMastodon}{@username@instace}[https://instance.url/@username]
+  %% But if you absolutely want to create new dedicated info fields for
+  %% such platforms, then use \NewInfoField* with a star:
+  % \NewInfoField*{mastodon}{\faMastodon}
+  %% then you can use \mastodon, with TWO arguments where the 2nd argument is
+  %% the full hyperlink.
+  % \mastodon{@username@instance}{https://instance.url/@username}
+}
+
+\makecvheader
+%% Depending on your tastes, you may want to make fonts of itemize environments slightly smaller
+% \AtBeginEnvironment{itemize}{\small}
+
+%% Set the left/right column width ratio to 6:4.
+\columnratio{0.6}
+
+% Start a 2-column paracol. Both the left and right columns will automatically
+% break across pages if things get too long.
+\begin{paracol}{2}
+\cvsection{Experience}
+
+\cvevent{Freelancer}{}{October 2024 -- Currently}{Remote}
+\begin{itemize}
+    \item Design and implementation of applications using .Net framework.
+    \item Educational content creation focused on artificial intelligence concepts.
+    \item Data analyst and development of algorithms to support decision-making.
+\end{itemize}
+
+\cvevent{Research staff}{University of Las Palmas de Gran Canaria}{September 2017 -- July 2024}{Gran Canaria, Spain}
+\begin{itemize}
+    \item Research in medical imaging computation for classification and segmentation based on Machine Learning approaches
+    \item Research in the interpretability of Deep Learning models and uncertainty estimation for their application in medical context 
+    \item Development of efficient architectures of Deep Learning models for signal processing tasks
+\end{itemize}
+
+\divider
+
+\cvevent{Guest Researcher}{Tokyo University of Science}{October 2022 -- February 2023}{Chiba, Japan}
+\begin{itemize}
+    \item Hyperspectral imaging analysis, with a strong emphasis on feature selection and hyperspectral unmixing
+    \item Detecting relevant spectral bands and describing samples through pure signals, known as endmembers, as well as determining the proportion of these endmembers within the data
+\end{itemize}
+\divider
+
+\cvevent{Software Engineer and Lidar Data Processing}{Aerolaser System}{September 2016 - September 2017}{Gran Canaria, Spain}
+\begin{itemize}
+    \item Development of a Graphics engine for visualization and analysis of extensive LiDAR datasets in C++, Qt and OpenGL
+    \item Development of a LiDAR classification system and data analysis.
+\end{itemize}
+\divider
+
+
+\cvevent{Web Developer and Systems Administrator}{Canaryfly}{March 2013 -- July 2015}{Gran Canaria, Spain}
+\begin{itemize}
+    \item Linux and Windows servers administrator and network architect
+    \item Web development for internal applications and assistance with the corporate website
+\end{itemize}
+
+% \cvsection{Projects}
+
+% \cvevent{TALENT-HExPERIA: HypErsPEctRal Imaging for Artificial intelligence applications}{Spanish Ministry of Science, Innovation and Universities}{2021 -- 2024}{}
+% Acquiring, processing and analyzing multiple sources of digital data using Artificial Intelligence techniques with the aim of improving early decision-making in real time.
+
+% \divider
+
+% \cvevent{MACbioIDi}{European Union program INTERREG MAC}{2017 -- 2020}{}
+% Developing medical technology and educational programs, which are usable in the participant territories, paying attention to social and business transfer.
+
+% \divider
+
+% \cvevent{HELICoiD: HypErspectraL Imaging Cancer Detection}{European Comission}{2014 -- 2016}{}
+% Applying hyperspectral imaging techniques for the precise localization of malignant tumors during surgical procedures. 
+
+
+\cvsection{Relevant Publications}
+
+%% Specify your last name(s) and first name(s) as given in the .bib to automatically bold your own name in the publications list.
+%% One caveat: You need to write \bibnamedelima where there's a space in your name for this to work properly; or write \bibnamedelimi if you use initials in the .bib
+%% You can specify multiple names, especially if you have changed your name or if you need to highlight multiple authors.
+
+
+\nocite{*}
+
+\printbibliography[heading=pubtype,title={\printinfo{\faFile*[regular]}{Journal Articles}},type=article]
+
+\divider
+
+\printbibliography[heading=pubtype,title={\printinfo{\faBook}{Book Chapters}},type=book]
+
+\divider
+
+\printbibliography[heading=pubtype,title={\printinfo{\faUsers}{Conference Proceedings}},type=inproceedings]
+
+%% Switch to the right column. This will now automatically move to the second
+%% page if the content is too long.
+\switchcolumn
+
+\cvsection{Skills}
+\cvevent{}{Science and Engineering Areas}{}{}
+\cvtag{Computer Science}
+\cvtag{Information Theory}
+\cvtag{Probability Theory}
+\cvtag{Linear Algebra}
+% \cvtag{Set Theory}
+
+\cvtag{Machine Learning}
+\cvtag{Signal Processing}
+\cvtag{Software Engineering}
+\cvtag{Statistical Analysis}
+
+\divider
+
+\cvevent{}{Programming}{}{}
+\cvtag{Object-Oriented programming} \\
+\cvtag{Functional Programming}
+\cvtag{Python} \cvtag{C / C++} \cvtag{Bash}
+\cvtag{Git} \cvtag{SQL}
+
+\divider
+
+\cvevent{}{Machine Learning Tools}{}{}
+\cvtag{PyTorch} \cvtag{TensorFlow} \cvtag{NumPy}
+\cvtag{Pandas} \cvtag{Scipy} \cvtag{Scikit-Learn}
+\cvtag{Matplotlib} \cvtag{OpenCV}
+
+\divider
+
+% \cvevent{}{Web Development}{}{}
+% \cvtag{HTML} \cvtag{CSS} \cvtag{JavaScript}
+% \cvtag{PHP} \cvtag{React}
+% \divider
+
+\cvevent{}{Other}{}{}
+\cvtag{Linux} \cvtag{Bash} \cvtag{Apache Spark} \cvtag{Databricks} \cvtag{Azure} \cvtag{Docker} \cvtag{Matlab} \cvtag{Open Source} \cvtag{Qt} \cvtag{JavaScript} \cvtag{React}
+
+\cvsection{Education}
+
+\cvevent{Ph.D.\ in Telecommunication Technology and Computer Science}{University of Las Palmas de Gran Canaria}{Nov 2018 -- March 2025}{}
+Ph.D.\ Thesis: Exploring Medical AI Interpretability through the Lens of Information Theory
+
+\divider
+
+\cvevent{M.Sc.\ Telecomunication Technology}{University of Las Palmas de Gran Canaria}{Sept 2015 -- December 2016}{}
+M.Sc.\ Thesis: HyperSpectral Image Classifier Implementation on GPUs
+
+\divider
+
+\vspace{1cm}
+
+\cvevent{B.Sc.\ Computer Science}{University of Las Palmas de Gran Canaria}{Sept 2008 -- Sept 2014}{}
+B.Sc.\ Dissertation: Application of the Atlante supercomputer in the automatic classification of zooplankton from images
+
+\cvsection{Languages}
+\begin{itemize}
+    \item Spanish (Fluent)
+    \item English (Full professional competence)
+\end{itemize}
+
+\cvsection{Work Philosophy}
+\begin{quote}
+``Once you understand the way broadly, you can see it in all things.''
+\end{quote}
+
+
+
+\end{paracol}
+
+
+\end{document}

@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# generated pdfs
+public/*.pdf
+
 # generated types
 .astro/
 
@@ -26,3 +29,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# latex build artifacts
+latex/cv/*.log
+latex/cv/*.pdf
