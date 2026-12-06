@@ -59,7 +59,7 @@ export const template = {
 }
 
 export const seo = {
-	default_title: 'Astro Academia',
-	default_description: 'Astro Academia is a template for academic websites.',
+	default_title: 'Abian Hernandez',
+	default_description: 'Investigador en procesado de señales e IA.',
 	default_image: '/images/astro-academia.png',
 }
