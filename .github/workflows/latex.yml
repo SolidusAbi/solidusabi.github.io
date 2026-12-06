@@ -1,0 +1,33 @@
+name: LaTeX
+
+on:
+  push:
+    paths:
+      - 'latex/**'
+      - '.github/workflows/latex.yml'
+  pull_request:
+    paths:
+      - 'latex/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: WtfJoke/setup-tectonic@v3
+      - name: Install biber
+        run: sudo apt-get update && sudo apt-get install -y biber
+      - name: Compile CV
+        run: |
+          cd latex/cv
+          tectonic -X compile cv.tex
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv
+          path: latex/cv/cv.pdf
