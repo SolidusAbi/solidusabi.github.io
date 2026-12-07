@@ -40,8 +40,8 @@ jobs:
       - name: Compile CV
         run: |
           cd latex/cv
-          tectonic -X compile sample.tex
-          cp sample.pdf ../../public/cv.pdf
+          tectonic -X compile cv.tex
+          cp cv.pdf ../../public/cv.pdf
 
       - run: npm run build
 
