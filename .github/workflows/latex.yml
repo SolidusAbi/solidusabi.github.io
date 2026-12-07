@@ -24,7 +24,7 @@ jobs:
         run: |
           curl -sL -o /tmp/biber.tar.gz "https://sourceforge.net/projects/biblatex-biber/files/biblatex-biber/2.17/binaries/Linux/biber-linux_x86_64.tar.gz/download"
           tar -xzf /tmp/biber.tar.gz -C /tmp
-          sudo install -m 755 /tmp/biber-linux_x86_64/biber /usr/local/bin/biber
+          sudo install -m 755 "$(find /tmp -type f -name biber -print -quit)" /usr/local/bin/biber
           biber --version
       - name: Compile CV
         run: |
