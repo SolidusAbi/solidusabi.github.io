@@ -6,6 +6,7 @@ import CvTimeline from '@/components/ui/CvTimeline.astro'
 import type { Experience, Education, Publication } from '../types/cv'
 import SkillBadge from '@/components/ui/SkillBadge.astro'
 import PublicationsList from '@/components/ui/PublicationsList.astro'
+import DownloadIcon from '@/assets/icons/download.svg'
 
 let orderedExperiences: Experience[] = []
 let orderedEducations: Education[] = []
@@ -46,6 +47,18 @@ if (publications.length > 0) {
 ---
 
 <Layout>
+	<div class='flex justify-end mb-8'>
+		<a
+			href='/cv.pdf'
+			download='cv-abian-hernandez.pdf'
+			class="btn btn-sm btn-secondary text-secondary-content"
+			aria-label='Download CV as PDF'
+		>
+			<DownloadIcon class='h-5 w-5 inline-block' />
+			Download PDF
+		</a>
+	</div>
+
 	{
 		orderedExperiences.length > 0 && (
 			<section class='mb-12'>
